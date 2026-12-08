@@ -1,0 +1,56 @@
+{
+  "methode": "ratio de pixels couleur de casque (HSV), zone haute de la vignette",
+  "zone": {
+    "top": 0.1,
+    "bottom": 0.5,
+    "left": 0.2,
+    "right": 0.8
+  },
+  "couleurs": [
+    "rouge",
+    "orange",
+    "jaune",
+    "bleu",
+    "blanc"
+  ],
+  "seuil": 0.45,
+  "n_train_pour_seuil": 30000,
+  "n_val": 15728,
+  "report_val": {
+    "helmet": {
+      "precision": 0.4958516349438751,
+      "recall": 0.7226173541963016,
+      "f1-score": 0.5881331403762663,
+      "support": 1406.0
+    },
+    "no_helmet": {
+      "precision": 0.9714891439432707,
+      "recall": 0.9278732020667505,
+      "f1-score": 0.9491803864147709,
+      "support": 14322.0
+    },
+    "accuracy": 0.9095244150559512,
+    "macro avg": {
+      "precision": 0.7336703894435729,
+      "recall": 0.825245278131526,
+      "f1-score": 0.7686567633955186,
+      "support": 15728.0
+    },
+    "weighted avg": {
+      "precision": 0.9289696667272769,
+      "recall": 0.9095244150559512,
+      "f1-score": 0.9169046725331498,
+      "support": 15728.0
+    }
+  },
+  "confusion_matrix_val": [
+    [
+      1016,
+      390
+    ],
+    [
+      1033,
+      13289
+    ]
+  ]
+}
