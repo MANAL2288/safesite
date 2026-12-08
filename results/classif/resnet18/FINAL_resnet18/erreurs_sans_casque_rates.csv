@@ -1,0 +1,94 @@
+file,split,cls,label,image_id,obj_idx,head_w,head_h,pred,erreur,source,taille
+val/no_helmet/000030_10.png,val,no_helmet,1,000030,10,34.0,46.0,helmet,True,chantier,32-64 px
+val/no_helmet/000031_2.png,val,no_helmet,1,000031,2,88.0,95.0,helmet,True,chantier,>=64 px
+val/no_helmet/000031_12.png,val,no_helmet,1,000031,12,52.0,64.0,helmet,True,chantier,32-64 px
+val/no_helmet/000063_8.png,val,no_helmet,1,000063,8,16.0,16.0,helmet,True,chantier,<16 px
+val/no_helmet/000066_6.png,val,no_helmet,1,000066,6,60.0,304.0,helmet,True,chantier,>=64 px
+val/no_helmet/000166_15.png,val,no_helmet,1,000166,15,14.0,23.0,helmet,True,chantier,16-32 px
+val/no_helmet/000249_15.png,val,no_helmet,1,000249,15,12.0,19.0,helmet,True,chantier,<16 px
+val/no_helmet/000347_3.png,val,no_helmet,1,000347,3,17.0,20.0,helmet,True,chantier,16-32 px
+val/no_helmet/000479_1.png,val,no_helmet,1,000479,1,132.0,196.0,helmet,True,chantier,>=64 px
+val/no_helmet/000581_4.png,val,no_helmet,1,000581,4,38.0,43.0,helmet,True,chantier,32-64 px
+val/no_helmet/000595_1.png,val,no_helmet,1,000595,1,28.0,36.0,helmet,True,chantier,16-32 px
+val/no_helmet/000650_0.png,val,no_helmet,1,000650,0,37.0,36.0,helmet,True,chantier,32-64 px
+val/no_helmet/000650_1.png,val,no_helmet,1,000650,1,44.0,53.0,helmet,True,chantier,32-64 px
+val/no_helmet/000670_4.png,val,no_helmet,1,000670,4,41.0,44.0,helmet,True,chantier,32-64 px
+val/no_helmet/000731_1.png,val,no_helmet,1,000731,1,26.0,27.0,helmet,True,chantier,16-32 px
+val/no_helmet/000906_10.png,val,no_helmet,1,000906,10,30.0,47.0,helmet,True,chantier,32-64 px
+val/no_helmet/000906_11.png,val,no_helmet,1,000906,11,36.0,62.0,helmet,True,chantier,32-64 px
+val/no_helmet/000906_12.png,val,no_helmet,1,000906,12,76.0,117.0,helmet,True,chantier,>=64 px
+val/no_helmet/000943_0.png,val,no_helmet,1,000943,0,257.0,226.0,helmet,True,chantier,>=64 px
+val/no_helmet/001392_25.png,val,no_helmet,1,001392,25,13.0,17.0,helmet,True,chantier,<16 px
+val/no_helmet/001394_1.png,val,no_helmet,1,001394,1,19.0,18.0,helmet,True,chantier,16-32 px
+val/no_helmet/001394_5.png,val,no_helmet,1,001394,5,21.0,23.0,helmet,True,chantier,16-32 px
+val/no_helmet/001394_7.png,val,no_helmet,1,001394,7,21.0,26.0,helmet,True,chantier,16-32 px
+val/no_helmet/001432_1.png,val,no_helmet,1,001432,1,74.0,79.0,helmet,True,chantier,>=64 px
+val/no_helmet/PartA_00716_15.png,val,no_helmet,1,PartA_00716,15,9.0,10.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_00000_14.png,val,no_helmet,1,PartB_00000,14,15.0,19.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_00076_0.png,val,no_helmet,1,PartB_00076,0,106.0,111.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00079_14.png,val,no_helmet,1,PartB_00079,14,54.0,46.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00079_22.png,val,no_helmet,1,PartB_00079,22,22.0,25.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_00108_5.png,val,no_helmet,1,PartB_00108,5,43.0,42.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00108_6.png,val,no_helmet,1,PartB_00108,6,29.0,38.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00108_9.png,val,no_helmet,1,PartB_00108,9,85.0,88.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00122_3.png,val,no_helmet,1,PartB_00122,3,25.0,27.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_00154_5.png,val,no_helmet,1,PartB_00154,5,37.0,38.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00255_2.png,val,no_helmet,1,PartB_00255,2,31.0,36.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00255_8.png,val,no_helmet,1,PartB_00255,8,25.0,42.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00255_9.png,val,no_helmet,1,PartB_00255,9,33.0,39.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00255_12.png,val,no_helmet,1,PartB_00255,12,15.0,23.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_00255_15.png,val,no_helmet,1,PartB_00255,15,14.0,17.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_00255_16.png,val,no_helmet,1,PartB_00255,16,22.0,31.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_00291_4.png,val,no_helmet,1,PartB_00291,4,12.0,13.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_00291_5.png,val,no_helmet,1,PartB_00291,5,13.0,12.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_00409_5.png,val,no_helmet,1,PartB_00409,5,46.0,49.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00455_1.png,val,no_helmet,1,PartB_00455,1,15.0,18.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_00480_0.png,val,no_helmet,1,PartB_00480,0,15.0,16.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_00524_3.png,val,no_helmet,1,PartB_00524,3,77.0,151.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00603_11.png,val,no_helmet,1,PartB_00603,11,50.0,48.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00603_12.png,val,no_helmet,1,PartB_00603,12,64.0,68.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00636_2.png,val,no_helmet,1,PartB_00636,2,187.0,230.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00641_11.png,val,no_helmet,1,PartB_00641,11,76.0,71.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00670_1.png,val,no_helmet,1,PartB_00670,1,75.0,89.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00719_4.png,val,no_helmet,1,PartB_00719,4,30.0,64.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_00743_6.png,val,no_helmet,1,PartB_00743,6,11.0,12.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_00822_17.png,val,no_helmet,1,PartB_00822,17,13.0,11.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_00881_7.png,val,no_helmet,1,PartB_00881,7,150.0,157.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00881_13.png,val,no_helmet,1,PartB_00881,13,161.0,185.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00881_18.png,val,no_helmet,1,PartB_00881,18,200.0,220.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_00943_0.png,val,no_helmet,1,PartB_00943,0,17.0,16.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_00991_29.png,val,no_helmet,1,PartB_00991,29,62.0,68.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_01064_0.png,val,no_helmet,1,PartB_01064,0,43.0,41.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_01064_2.png,val,no_helmet,1,PartB_01064,2,33.0,37.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_01064_5.png,val,no_helmet,1,PartB_01064,5,30.0,38.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_01078_1.png,val,no_helmet,1,PartB_01078,1,36.0,39.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_01294_57.png,val,no_helmet,1,PartB_01294,57,9.0,9.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_01298_4.png,val,no_helmet,1,PartB_01298,4,26.0,30.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_01474_9.png,val,no_helmet,1,PartB_01474,9,170.0,177.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_01474_11.png,val,no_helmet,1,PartB_01474,11,139.0,179.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_01505_46.png,val,no_helmet,1,PartB_01505,46,30.0,29.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_01524_19.png,val,no_helmet,1,PartB_01524,19,186.0,180.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_01597_3.png,val,no_helmet,1,PartB_01597,3,139.0,172.0,helmet,True,salle de classe,>=64 px
+val/no_helmet/PartB_01697_11.png,val,no_helmet,1,PartB_01697,11,15.0,15.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_01774_0.png,val,no_helmet,1,PartB_01774,0,33.0,37.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_01774_2.png,val,no_helmet,1,PartB_01774,2,38.0,44.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_01821_14.png,val,no_helmet,1,PartB_01821,14,13.0,18.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_01830_26.png,val,no_helmet,1,PartB_01830,26,15.0,17.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_01845_11.png,val,no_helmet,1,PartB_01845,11,15.0,21.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_01845_23.png,val,no_helmet,1,PartB_01845,23,23.0,36.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_01871_1.png,val,no_helmet,1,PartB_01871,1,41.0,56.0,helmet,True,salle de classe,32-64 px
+val/no_helmet/PartB_01930_3.png,val,no_helmet,1,PartB_01930,3,13.0,16.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_01930_11.png,val,no_helmet,1,PartB_01930,11,20.0,20.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_02027_23.png,val,no_helmet,1,PartB_02027,23,25.0,29.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/PartB_02201_1.png,val,no_helmet,1,PartB_02201,1,16.0,14.0,helmet,True,salle de classe,<16 px
+val/no_helmet/PartB_02375_8.png,val,no_helmet,1,PartB_02375,8,30.0,30.0,helmet,True,salle de classe,16-32 px
+val/no_helmet/part2_000467_0.png,val,no_helmet,1,part2_000467,0,190.0,254.0,helmet,True,chantier,>=64 px
+val/no_helmet/part2_000624_6.png,val,no_helmet,1,part2_000624,6,61.0,79.0,helmet,True,chantier,>=64 px
+val/no_helmet/part2_000624_7.png,val,no_helmet,1,part2_000624,7,26.0,78.0,helmet,True,chantier,32-64 px
+val/no_helmet/part2_000624_9.png,val,no_helmet,1,part2_000624,9,51.0,84.0,helmet,True,chantier,>=64 px
+val/no_helmet/part2_000654_24.png,val,no_helmet,1,part2_000654,24,35.0,26.0,helmet,True,chantier,16-32 px
+val/no_helmet/part2_001527_3.png,val,no_helmet,1,part2_001527,3,22.0,25.0,helmet,True,chantier,16-32 px
+val/no_helmet/part2_001853_1.png,val,no_helmet,1,part2_001853,1,84.0,111.0,helmet,True,chantier,>=64 px
+val/no_helmet/part2_001853_3.png,val,no_helmet,1,part2_001853,3,36.0,68.0,helmet,True,chantier,32-64 px
+val/no_helmet/part2_001853_4.png,val,no_helmet,1,part2_001853,4,32.0,48.0,helmet,True,chantier,32-64 px
+val/no_helmet/part2_002282_0.png,val,no_helmet,1,part2_002282,0,433.0,518.0,helmet,True,chantier,>=64 px

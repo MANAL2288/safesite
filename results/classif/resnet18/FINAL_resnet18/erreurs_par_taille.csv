@@ -1,0 +1,9 @@
+taille,cls,nombre,erreurs,taux_erreur_%
+<16 px,helmet,192,8,4.17
+<16 px,no_helmet,2625,16,0.61
+16-32 px,helmet,162,6,3.7
+16-32 px,no_helmet,5819,23,0.4
+32-64 px,helmet,350,8,2.29
+32-64 px,no_helmet,3287,28,0.85
+>=64 px,helmet,702,6,0.85
+>=64 px,no_helmet,2591,26,1.0

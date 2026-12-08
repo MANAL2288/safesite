@@ -1,0 +1,4 @@
+source,cls,nombre,erreurs,taux_erreur_%
+chantier,helmet,1406,28,1.99
+chantier,no_helmet,284,34,11.97
+salle de classe,no_helmet,14038,59,0.42
