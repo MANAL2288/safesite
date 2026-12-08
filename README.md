@@ -94,6 +94,34 @@ python -m src.data.prepare --steps parse clean export crops
 - **Découpage** : 2 057 fusions de quasi-doublons (5 524 groupes) ; train 5 308 / val 1 137 / test 1 136 images ; images avec casque 2 253 / 483 / 482.
 - **Vignettes** : 119 989 (564 têtes < 8 px ignorées) — train 6 106 `helmet` / 81 252 `no_helmet`, val 1 406 / 14 322, test 1 396 / 15 507.
 
+## Baseline classique sans apprentissage (chapitre 1) — Personne A
+
+Script : `src/classif/baseline_hsv.py`, appliqué aux vignettes.
+
+```cmd
+python -m src.classif.baseline_hsv
+```
+
+**Règle** : dans la zone haute de la vignette (lignes 10–50 %, colonnes 20–80 %), on calcule la proportion de pixels de « couleur de casque » en HSV (rouge, orange, jaune, bleu, blanc). Si cette proportion est ≥ T, la tête est classée `helmet`, sinon `no_helmet`. Le seul paramètre, T, est choisi sur un échantillon stratifié de 30 000 vignettes de train (maximisation du F1 macro). La mesure est faite sur val ; le test n'est pas utilisé.
+
+**Résultats sur val** (15 728 vignettes, T = 0,45) :
+
+| Classe | Précision | Rappel | F1 | Support |
+|---|---|---|---|---|
+| helmet | 0,496 | 0,723 | 0,588 | 1 406 |
+| no_helmet | 0,971 | **0,928** | 0,949 | 14 322 |
+| F1 macro | | | **0,769** | |
+
+Matrice de confusion (lignes = vrai, colonnes = prédit) : helmet → 1 016 helmet / 390 no_helmet ; no_helmet → 1 033 helmet / 13 289 no_helmet.
+
+**Interprétation**
+
+- **Rappel « sans casque » de 0,928** : 1 033 têtes sans casque sur 14 322 seraient manquées, ce qui est inacceptable pour la priorité du client.
+- **Précision « casque » de 0,50** : une prédiction « casque » sur deux est fausse.
+- **L'accuracy (0,910) est trompeuse** : un classifieur répondant toujours `no_helmet` obtiendrait 0,911. Les métriques doivent donc être lues par classe.
+- **Causes des erreurs** (voir `results/classif/baseline_hsv/erreurs_*.png`) : fonds blancs ou surexposés, murs et vêtements bleus, cheveux blonds, objets clairs et têtes floues sont pris pour des casques. La règle ne mesure que la couleur et ignore la forme du casque.
+- **Conclusion** : une règle colorimétrique ne suffit pas. Le recours à un CNN, capable d'apprendre la forme et le contexte, est justifié.
+
 ## Structure
 
 ```
