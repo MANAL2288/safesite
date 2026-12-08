@@ -1,0 +1,35 @@
+# Configuration globale SafeSite — partagée par toute l'équipe.
+# Toute modification doit être annoncée à l'équipe.
+
+seed: 42
+
+paths:
+  raw_dir: data/raw/SHWD          # dataset brut, jamais modifié
+  images_dir: data/raw/SHWD/JPEGImages
+  annotations_dir: data/raw/SHWD/Annotations
+  clean_dir: data/clean           # annotations nettoyées
+  yolo_dir: data/yolo             # format YOLO (pour B)
+  crops_dir: data/crops           # vignettes de classification (pour A et C)
+  splits_dir: splits
+  results_dir: results
+  weights_dir: weights
+
+# Contrat n°3 : identifiants de classes (voir src/common.py)
+classes: [helmet, no_helmet]
+
+# Contrat n°2 : découpage (créé une seule fois par A, puis gelé)
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  near_duplicate_hash_distance: 5   # distance max entre hash perceptuels pour grouper des quasi-doublons
+
+# Nettoyage des annotations
+cleaning:
+  min_box_size: 4                   # boîtes plus petites (en px) supprimées
+
+# Vignettes de classification (à valider avec C avant génération)
+crops:
+  size: 64
+  margin: 0.15                      # marge ajoutée autour de chaque tête
+  min_head_size: 8                  # têtes plus petites ignorées pour la classification
