@@ -122,6 +122,53 @@ Matrice de confusion (lignes = vrai, colonnes = prédit) : helmet → 1 016 helm
 - **Causes des erreurs** (voir `results/classif/baseline_hsv/erreurs_*.png`) : fonds blancs ou surexposés, murs et vêtements bleus, cheveux blonds, objets clairs et têtes floues sont pris pour des casques. La règle ne mesure que la couleur et ignore la forme du casque.
 - **Conclusion** : une règle colorimétrique ne suffit pas. Le recours à un CNN, capable d'apprendre la forme et le contexte, est justifié.
 
+## Classification pré-entraînée : ResNet-18 (EF2) — Personne A
+
+Scripts : `src/classif/train_pretrained.py` (entraînement), `src/classif/eval.py` (évaluation commune aux deux classifieurs), `src/classif/analyse_erreurs.py` (erreurs par source et par taille). Exécution sur GPU via `notebooks/resnet18_colab.ipynb` (Colab, Tesla T4).
+
+```cmd
+python -m src.classif.train_pretrained --mode finetune --run FINAL_resnet18 --lr 1e-4 --weight-decay 1e-4 --epochs 10 --img-size 128
+python -m src.classif.analyse_erreurs
+```
+
+**Protocole commun** : vignettes 64×64 redimensionnées en 128×128, normalisation ImageNet, augmentation (retournement horizontal, luminosité ±15 %), perte d'entropie croisée pondérée (poids [helmet, no_helmet] = [7,15 ; 0,54]), meilleur epoch choisi sur val (F1 macro). Le test n'est pas utilisé.
+
+**Plan d'expériences** (un facteur à la fois, 30 000 vignettes de train, 5 epochs ; référence E2) :
+
+| Run | Facteur | Réglage | F1 macro val | Rappel no_helmet | Sans casque ratés |
+|---|---|---|---|---|---|
+| E1 | mode | extraction (1 026 paramètres entraînés) | 0,923 | 0,974 | 375 |
+| **E2** | **référence** | fine-tuning, Adam, lr 1e-4 | 0,971 | 0,992 | 120 |
+| E3 | optimiseur | SGD (momentum 0,9) | 0,894 | 0,958 | 596 |
+| E4 | taux d'apprentissage | 1e-3 | 0,946 | 0,985 | 221 |
+| E5 | taux d'apprentissage | 1e-5 | 0,956 | 0,986 | 202 |
+| E6 | régularisation | weight decay 1e-4 | **0,973** | **0,993** | **95** |
+| E7 | régularisation | dropout 0,3 | 0,969 | 0,991 | 130 |
+
+Conclusions : le fine-tuning surpasse nettement l'extraction ; Adam converge bien plus vite que SGD à taux égal ; lr 1e-4 est le bon compromis (1e-3 instable, 1e-5 trop lent) ; la régularisation n'a qu'un effet marginal, faute de sur-apprentissage marqué.
+
+**Modèle final** (configuration E6 sur tout le train, 87 358 vignettes, 10 epochs, meilleur epoch 9) : 11 177 538 paramètres, poids de 44,8 Mo (non versionnés, conservés sur Google Drive).
+
+| Classe | Précision | Rappel | F1 |
+|---|---|---|---|
+| helmet | 0,937 | 0,980 | 0,958 |
+| no_helmet | 0,998 | **0,994** | 0,996 |
+| F1 macro | | | **0,977** |
+
+Matrice de confusion (val) : helmet → 1 378 / 28 ; no_helmet → 93 / 14 229.
+
+**Analyse des erreurs et robustesse (ENF4)** :
+
+| Source | Classe | Têtes | Taux d'erreur |
+|---|---|---|---|
+| chantier | helmet | 1 406 | 2,0 % |
+| chantier | no_helmet | 284 | **12,0 %** |
+| salle de classe | no_helmet | 14 038 | 0,4 % |
+
+- **Le rappel « sans casque » sur les images de chantier n'est que de 0,88**, contre 0,996 sur les salles de classe : le score global est gonflé par les scènes SCUT-HEAD (98 % des têtes sans casque de val). C'est la confirmation chiffrée du biais de domaine.
+- Les erreurs sur les casques augmentent quand la tête rétrécit (0,9 % au-delà de 64 px, 4,2 % sous 16 px).
+- Causes principales des personnes sans casque ratées : chapeaux, casquettes et bonnets pris pour des casques ; casque d'un voisin visible dans la vignette (scènes denses), avec quelques annotations douteuses ; têtes floues ou minuscules.
+
 ## Structure
 
 ```
