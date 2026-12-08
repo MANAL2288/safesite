@@ -1,0 +1,4 @@
+split,images,images_avec_casque,helmet,no_helmet,%images,%helmet_parmi_tetes
+train,5308,2253,6183,81551,70.0,7.0
+val,1137,483,1445,14408,15.0,9.1
+test,1136,482,1413,15553,15.0,8.3

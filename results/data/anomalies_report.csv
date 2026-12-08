@@ -1,0 +1,9 @@
+niveau,type,image_id,obj_idx,detail,action
+boite,classe_inconnue,000377,13,name='dog',boîte supprimée
+boite,classe_inconnue,000377,14,name='dog',boîte supprimée
+boite,classe_inconnue,000377,15,name='dog',boîte supprimée
+boite,boite_trop_petite,001222,0,4x3 px (< 4),boîte supprimée
+boite,boite_trop_petite,001362,1,1x3 px (< 4),boîte supprimée
+boite,boite_trop_petite,part2_002045,0,1x1 px (< 4),boîte supprimée
+boite,boite_trop_petite,PartA_01115,6,43x2 px (< 4),boîte supprimée
+boite,boite_trop_petite,PartA_01538,40,3x20 px (< 4),boîte supprimée

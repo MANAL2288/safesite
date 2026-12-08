@@ -1,0 +1,94 @@
+{
+  "n_images": 7581,
+  "n_images_sans_annotation": 1,
+  "n_boites": 120553,
+  "par_classe": {
+    "no_helmet": 111512,
+    "helmet": 9041
+  },
+  "ratio_no_helmet_sur_helmet": 12.33,
+  "images_avec_au_moins_un_casque": 3218,
+  "images_avec_au_moins_un_sans_casque": 4795,
+  "tetes_par_image": {
+    "count": 7581.0,
+    "mean": 15.9,
+    "std": 22.77,
+    "min": 0.0,
+    "25%": 2.0,
+    "50%": 6.0,
+    "75%": 17.0,
+    "max": 162.0
+  },
+  "taille_tete_px_par_classe": {
+    "helmet": {
+      "count": 9041.0,
+      "mean": 118.8,
+      "std": 157.1,
+      "min": 4.0,
+      "25%": 29.5,
+      "50%": 65.2,
+      "75%": 148.3,
+      "max": 2733.7
+    },
+    "no_helmet": {
+      "count": 111512.0,
+      "mean": 36.2,
+      "std": 49.5,
+      "min": 4.5,
+      "25%": 17.5,
+      "50%": 22.5,
+      "75%": 33.5,
+      "max": 1350.8
+    }
+  },
+  "repartition_tailles": {
+    "helmet": {
+      "<16 px": 947,
+      "16-32 px": 1521,
+      "32-64 px": 2003,
+      ">=64 px": 4570
+    },
+    "no_helmet": {
+      "<16 px": 19990,
+      "16-32 px": 61410,
+      "32-64 px": 19105,
+      ">=64 px": 11007
+    }
+  },
+  "images_par_prefixe": {
+    "PartB": 2341,
+    "PartA": 1999,
+    "part": 1633,
+    "numerique": 1608
+  },
+  "classes_par_prefixe": {
+    "PartA": {
+      "helmet": 0,
+      "no_helmet": 67316
+    },
+    "PartB": {
+      "helmet": 0,
+      "no_helmet": 42689
+    },
+    "numerique": {
+      "helmet": 5253,
+      "no_helmet": 1198
+    },
+    "part": {
+      "helmet": 3788,
+      "no_helmet": 309
+    }
+  },
+  "taille_images": {
+    "1200x800": 122,
+    "800x533": 103,
+    "500x333": 101,
+    "600x400": 99,
+    "800x600": 54,
+    "600x450": 53,
+    "500x375": 52,
+    "1280x720": 51,
+    "900x600": 39,
+    "400x300": 38
+  }
+}
