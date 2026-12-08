@@ -1,0 +1,31 @@
+{
+  "n": 15728,
+  "par_classe": {
+    "helmet": {
+      "precision": 0.6961,
+      "recall": 0.9708,
+      "f1": 0.8108,
+      "support": 1406
+    },
+    "no_helmet": {
+      "precision": 0.997,
+      "recall": 0.9584,
+      "f1": 0.9773,
+      "support": 14322
+    }
+  },
+  "f1_macro": 0.8941,
+  "accuracy": 0.9595,
+  "balanced_accuracy": 0.9646,
+  "recall_no_helmet": 0.9584,
+  "confusion_matrix": [
+    [
+      1365,
+      41
+    ],
+    [
+      596,
+      13726
+    ]
+  ]
+}

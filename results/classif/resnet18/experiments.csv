@@ -1,0 +1,9 @@
+run,mode,optimizer,lr,weight_decay,dropout,img_size,class_weights,max_train,epochs_faits,best_epoch,val_f1_macro,val_recall_no_helmet,val_precision_helmet,val_recall_helmet,params_total,params_entrainables,poids_Mo,device
+E1_extract_adam_lr1e-3,extract,adam,0.001,0.0,0.0,128,balanced,30000,5,3,0.9234,0.9738,0.7825,0.9595,11177538,1026,44.8,cuda
+E2_ref_ft_adam_lr1e-4,finetune,adam,0.0001,0.0,0.0,128,balanced,30000,5,4,0.9709,0.9916,0.9196,0.9765,11177538,11177538,44.8,cuda
+E3_ft_sgd_lr1e-4,finetune,sgd,0.0001,0.0,0.0,128,balanced,30000,5,5,0.8941,0.9584,0.6961,0.9708,11177538,11177538,44.8,cuda
+E4_ft_adam_lr1e-3,finetune,adam,0.001,0.0,0.0,128,balanced,30000,5,4,0.9462,0.9846,0.8582,0.9516,11177538,11177538,44.8,cuda
+E5_ft_adam_lr1e-5,finetune,adam,1e-05,0.0,0.0,128,balanced,30000,5,4,0.9563,0.9859,0.8717,0.9758,11177538,11177538,44.8,cuda
+E6_ft_adam_lr1e-4_wd1e-4,finetune,adam,0.0001,0.0001,0.0,128,balanced,30000,5,4,0.9731,0.9934,0.9348,0.968,11177538,11177538,44.8,cuda
+E7_ft_adam_lr1e-4_drop0.3,finetune,adam,0.0001,0.0,0.3,128,balanced,30000,5,4,0.9689,0.9909,0.9134,0.9758,11177538,11177538,44.8,cuda
+FINAL_resnet18,finetune,adam,0.0001,0.0001,0.0,128,balanced,87358,10,9,0.9769,0.9935,0.9368,0.9801,11177538,11177538,44.8,cuda

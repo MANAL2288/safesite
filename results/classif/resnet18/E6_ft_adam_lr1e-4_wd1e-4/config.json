@@ -1,0 +1,16 @@
+{
+  "mode": "finetune",
+  "run": "E6_ft_adam_lr1e-4_wd1e-4",
+  "optimizer": "adam",
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "dropout": 0.0,
+  "epochs": 5,
+  "patience": 3,
+  "batch_size": 256,
+  "img_size": 128,
+  "class_weights": "balanced",
+  "max_train": 30000,
+  "no_pretrained": false,
+  "seed": 42
+}

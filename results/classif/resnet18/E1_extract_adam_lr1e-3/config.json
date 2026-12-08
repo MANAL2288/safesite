@@ -1,0 +1,16 @@
+{
+  "mode": "extract",
+  "run": "E1_extract_adam_lr1e-3",
+  "optimizer": "adam",
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "dropout": 0.0,
+  "epochs": 5,
+  "patience": 3,
+  "batch_size": 256,
+  "img_size": 128,
+  "class_weights": "balanced",
+  "max_train": 30000,
+  "no_pretrained": false,
+  "seed": 42
+}
