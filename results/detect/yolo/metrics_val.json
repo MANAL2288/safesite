@@ -1,0 +1,1 @@
+{"detector": "yolo", "split": "val", "n_images": 1137, "conf": 0.25, "nms_iou": 0.5, "map50": 0.9455, "map50_95": 0.6356, "map50_95_helmet": 0.7308, "map50_95_no_helmet": 0.5404, "recall_helmet": 0.9225, "precision_helmet": 0.9149, "recall_no_helmet": 0.9465, "precision_no_helmet": 0.909, "recall_alert": 0.9779, "precision_alert": 0.9793}

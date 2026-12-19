@@ -1,0 +1,26 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{figures/}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+
+% Mettre en gras la meilleure valeur d'un tableau : \best{0,946}
+\newcommand{\best}[1]{\textbf{#1}}
+% Rappel visible d'une partie à remplir : \todo{texte}
+\newcommand{\todo}[1]{\textcolor{red}{[À FAIRE : #1]}}
+% Mesures : même notation partout
+\newcommand{\mAP}{mAP}

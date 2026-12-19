@@ -1,0 +1,19 @@
+% Rapport technique SafeSite -- compiler avec : latexmk -pdf main.tex
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+
+\begin{document}
+
+\input{sections/00_titre}
+
+% Une section = un fichier. Chaque personne modifie uniquement ses fichiers.
+\input{sections/01_synthese}        % C (relue par tous)
+\input{sections/02_donnees}         % A
+\input{sections/03_architecture}    % C (avec A et B)
+\input{sections/04a_classification} % A et C
+\input{sections/04b_detection}      % B
+\input{sections/05_conformite}      % C (valeurs fournies par A et B)
+\input{sections/06_erreurs}         % chacun pour son module
+\input{sections/07_limites}         % rédigé par B, relu par tous
+
+\end{document}

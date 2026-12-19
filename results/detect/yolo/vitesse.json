@@ -1,0 +1,1 @@
+{"detector": "yolo", "imgsz": 960, "n_images": 200, "warmup": 20, "ms_moyen": 19.55, "ms_ecart_type": 7.8, "ms_p95": 24.82, "fps": 51.2, "parametres": 9428566, "poids_Mo": 19.2, "materiel": "Tesla T4", "torch": "2.14.1+cu130"}

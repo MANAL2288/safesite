@@ -1,0 +1,121 @@
+% Responsable : B
+\section{Expériences : détection}\label{sec:detection}
+
+\subsection{Choix et protocole}
+Deux détecteurs de familles différentes, pré-entraînés sur COCO puis affinés sur les 5\,308 images d'entraînement :
+\begin{itemize}
+\item \textbf{YOLO11s} (un étage) : 30 epochs, batch 8 ;
+\item \textbf{Faster R-CNN ResNet-50 FPN} (deux étages) : 8 epochs, batch 2, ancres par défaut.
+\end{itemize}
+Les deux utilisent une entrée de 960\,px, le même découpage (graine 42) et le même script d'évaluation : NMS par classe à IoU 0,5, 300 détections au maximum (une image peut contenir 162 têtes). Les meilleurs poids sont choisis sur la validation (\mAP@0,5:0,95). Entraînement et mesures sur GPU Tesla T4 (PyTorch 2.14.1).
+
+\subsection{Expériences contrôlées}
+Chaque essai porte sur 2\,000 images et 5 epochs, avec un seul facteur modifié par rapport à la référence. Ces valeurs servent à comparer les essais d'une même famille.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{llcc}
+\toprule
+Essai & Facteur & \mAP@0,5 & \mAP@0,5:0,95 \\
+\midrule
+Y1 & référence YOLO11s, 640\,px & 0,893 & 0,565 \\
+Y2 & 960\,px (batch 8 au lieu de 16) & \best{0,915} & \best{0,576} \\
+Y3 & YOLO11n (plus petit) & 0,865 & 0,542 \\
+\midrule
+F1 & référence Faster R-CNN, 640\,px & 0,837 & 0,517 \\
+F2 & petites ancres (8 à 128\,px) & 0,864 & 0,504 \\
+F3 & 960\,px (batch 2 au lieu de 4) & \best{0,895} & \best{0,569} \\
+\bottomrule
+\end{tabular}
+\caption{Expériences à un facteur (validation).}
+\end{table}
+La résolution de 960\,px améliore les deux familles et a été retenue. Les petites ancres donnent un résultat mitigé (\mAP@0,5 en hausse, \mAP@0,5:0,95 en baisse) et n'ont pas été retenues.
+
+\subsection{Comparaison des modèles finaux}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Mesure (seuil de confiance 0,25, IoU 0,5) & YOLO11s & Faster R-CNN \\
+\midrule
+\mAP@0,5 & \best{0,946} & 0,912 \\
+\mAP@0,5:0,95 & \best{0,636} & 0,589 \\
+Rappel « sans casque » & \best{0,947} & 0,919 \\
+Précision « sans casque » & \best{0,909} & 0,858 \\
+Rappel « avec casque » & \best{0,923} & 0,894 \\
+Rappel de l'alerte par image & 0,978 & \best{0,989} \\
+Précision de l'alerte par image & \best{0,979} & 0,937 \\
+Temps moyen (ms/image) & \best{19,6} & 91,2 \\
+Images par seconde & \best{51} & 11 \\
+Paramètres (millions) & \best{9,4} & 41,4 \\
+Poids (Mo) & \best{19,2} & 165,7 \\
+\bottomrule
+\end{tabular}
+\caption{Modèles finaux sur la validation (1\,137 images). Vitesse : 200 images, batch de 1, 20 images de chauffe, prétraitement et NMS compris.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\textwidth]{courbes_detection.pdf}
+\caption{Évolution de la \mAP\ sur la validation pendant l'entraînement final.}
+\end{figure}
+
+\subsection{Robustesse}
+\paragraph{Chantier et salle de classe.} La validation contient 14\,121 têtes sans casque en salle de classe contre 287 sur chantier : le score global reflète surtout les salles de classe. C'est la principale limite.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+« Sans casque » & YOLO11s chantier & YOLO11s classe & F. R-CNN chantier & F. R-CNN classe \\
+\midrule
+Rappel & 0,794 & \best{0,950} & 0,826 & 0,921 \\
+Précision & 0,697 & \best{0,914} & 0,597 & 0,865 \\
+\bottomrule
+\end{tabular}
+\caption{Résultats par source d'images (seuil 0,25).}
+\end{table}
+Sur chantier, usage visé, YOLO11s manque environ une tête sans casque sur cinq, et son rappel d'alerte par image tombe à 0,792 (0,896 pour Faster R-CNN).
+
+\paragraph{Taille des têtes et densité.}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Rappel « sans casque » & Têtes & YOLO11s & Faster R-CNN \\
+\midrule
+moins de 16\,px & 2\,663 & \best{0,871} & 0,800 \\
+16 à 32\,px & 5\,860 & \best{0,956} & 0,923 \\
+32 à 64\,px & 3\,293 & \best{0,969} & 0,965 \\
+64\,px et plus & 2\,592 & 0,973 & \best{0,976} \\
+\bottomrule
+\end{tabular}
+\caption{Rappel par taille de tête (en pixels de l'image d'origine).}
+\end{table}
+Les têtes de moins de 16\,px sont les plus difficiles, surtout pour Faster R-CNN. Dans les scènes de plus de 20 têtes, la \mAP@0,5 descend à 0,902 pour YOLO11s et 0,785 pour Faster R-CNN. La \mAP@0,5:0,95 est aussi plus faible sur les images sombres, mais celles-ci contiennent beaucoup plus de têtes : l'effet de l'éclairage n'est pas isolé.
+
+\subsection{Seuil de confiance (YOLO11s)}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{ccc}
+\toprule
+Seuil & Rappel « sans casque » & Précision « sans casque » \\
+\midrule
+0,05 & 0,969 & 0,791 \\
+0,15 & 0,959 & 0,877 \\
+0,25 & 0,947 & 0,909 \\
+0,50 & 0,876 & 0,960 \\
+\bottomrule
+\end{tabular}
+\caption{Compromis rappel/précision sur la validation. Le seuil final est fixé par C (EF4).}
+\end{table}
+
+\subsection{Choix retenu}
+\textbf{YOLO11s en 960\,px} est recommandé : meilleur globalement, environ 4,7 fois plus rapide et 8,6 fois plus léger. Faster R-CNN rappelle davantage sur chantier au seuil de 0,25, mais avec une précision plus faible ; une comparaison à précision égale reste nécessaire pour conclure.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.48\textwidth]{yolo_confusion_matrix.png}\hfill
+\includegraphics[width=.48\textwidth]{yolo_pr_curve.png}
+\caption{YOLO11s final : matrice de confusion et courbe précision/rappel (Ultralytics, validation).}
+\end{figure}

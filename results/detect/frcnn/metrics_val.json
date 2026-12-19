@@ -1,0 +1,1 @@
+{"detector": "frcnn", "split": "val", "n_images": 1137, "conf": 0.25, "nms_iou": 0.5, "map50": 0.9119, "map50_95": 0.5886, "map50_95_helmet": 0.6794, "map50_95_no_helmet": 0.4979, "recall_helmet": 0.8941, "precision_helmet": 0.8455, "recall_no_helmet": 0.9192, "precision_no_helmet": 0.8581, "recall_alert": 0.989, "precision_alert": 0.9373}
