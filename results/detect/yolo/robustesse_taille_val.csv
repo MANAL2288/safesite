@@ -1,0 +1,9 @@
+taille,classe,tetes,rappel
+<16 px,helmet,231,0.7749
+<16 px,no_helmet,2663,0.8712
+16-32 px,helmet,162,0.821
+16-32 px,no_helmet,5860,0.9561
+32-64 px,helmet,350,0.9514
+32-64 px,no_helmet,3293,0.969
+>=64 px,helmet,702,0.9801
+>=64 px,no_helmet,2592,0.9734

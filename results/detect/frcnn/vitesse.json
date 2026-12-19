@@ -1,0 +1,1 @@
+{"detector": "frcnn", "imgsz": 960, "n_images": 200, "warmup": 20, "ms_moyen": 91.19, "ms_ecart_type": 35.85, "ms_p95": 114.55, "fps": 11.0, "parametres": 41357406, "poids_Mo": 165.7, "materiel": "Tesla T4", "torch": "2.14.1+cu130"}

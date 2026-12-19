@@ -1,0 +1,20 @@
+% Responsable : C (valeurs fournies par A et B)
+\section{Tableau de conformité}
+Pour chaque exigence : valeur mesurée, objectif, statut (atteint, partiel, non atteint) et preuve.
+Les objectifs chiffrés ENF sont ceux du dossier de conception.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.4cm}}
+\toprule
+ID & Exigence & Mesuré & Objectif & Statut & Preuve \\
+\midrule
+EF3 & Deux détecteurs de familles différentes, même protocole & YOLO11s et Faster R-CNN & 2 détecteurs & atteint & \path{results/detect/} \\
+ENF1 & Rappel « sans casque » (val) & 0,947 / 0,919 & \todo{objectif} & \todo{statut} & \path{metrics_val.json} \\
+ENF2 & Vitesse (ms/image, T4) & 19,6 / 91,2 & \todo{objectif} & \todo{statut} & \path{vitesse.json} \\
+ENF3 & Légèreté (poids, Mo) & 19,2 / 165,7 & \todo{objectif} & \todo{statut} & \path{vitesse.json} \\
+ENF4 & Robustesse (taille, densité, luminosité, source) & voir \S\ref{sec:detection} & \todo{objectif} & \todo{statut} & \path{robustesse_*.csv} \\
+\bottomrule
+\end{tabular}
+\caption{Lignes de la partie B ; valeurs « YOLO11s / Faster R-CNN ». Les autres exigences (EF1, EF2, EF4, EF5, ENF5, ENF6) sont à ajouter par A et C.}
+\end{table}

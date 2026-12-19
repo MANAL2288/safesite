@@ -1,0 +1,16 @@
+% Responsable : B (rédigé pour toute l'équipe, relu par tous)
+\section{Limites et recommandations}
+\subsection*{Limites de la détection}
+\begin{itemize}
+\item Les deux modèles n'ont pas le même budget d'entraînement (30 epochs contre 8) ni les mêmes augmentations (mosaïque pour YOLO ; retournement et luminosité pour Faster R-CNN).
+\item Un seul entraînement par configuration : les petits écarts ne sont pas significatifs.
+\item La validation a servi à choisir les poids ; ses scores peuvent être un peu optimistes. Le test reste gelé jusqu'à la recette.
+\item L'évaluation utilise pour l'instant l'IoU et la NMS de torchvision. \todo{la relancer avec celles de l'équipe et indiquer l'écart}
+\item Les têtes sans casque sont très majoritaires et presque toutes en salle de classe : le score global cache les résultats sur chantier.
+\end{itemize}
+\subsection*{Recommandations pour une mise en production}
+\begin{itemize}
+\item Ajouter des images de chantier avec des personnes sans casque, puis refaire les mesures sur chantier.
+\item Choisir le seuil de confiance en regardant le sous-ensemble chantier, car le rappel est la priorité du client.
+\item \todo{recommandations des autres modules (classification, post-traitement, démonstrateur)}
+\end{itemize}

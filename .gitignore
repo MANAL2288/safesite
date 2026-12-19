@@ -27,3 +27,14 @@ venv/
 # Détections brutes (volumineuses, régénérables avec src.detect.predict)
 results/detections/
 *.pt
+
+*.zip
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+rapport/main.pdf

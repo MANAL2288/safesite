@@ -1,0 +1,13 @@
+{
+  "run": "Y2_img960",
+  "model": "yolo11s.pt",
+  "epochs": 5,
+  "batch": 8,
+  "imgsz": 960,
+  "max_train": 2000,
+  "max_val": 0,
+  "workers": 2,
+  "out": "/content/drive/MyDrive/safesite_B/yolo",
+  "seed": 42,
+  "device": "Tesla T4"
+}
